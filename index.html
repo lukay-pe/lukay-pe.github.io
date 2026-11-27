@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 /* Estructura y tipografía tomadas del sitio de ejemplo (Archivo + DM Sans, etiquetas amarillas en el catálogo).
-   Paleta: #123F35 verde profundo · #287D65 verde · #A8BBA0 salvia · #DDBB79 arena dorada · #FAF3E5 crema */
+   Paleta “Atardecer andino”: #8A2E0C terracota · #E0661B naranja · #F7B267 ámbar · #F4E1C1 arena · #FFFBF5 crema */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b211c);--ink:light-dark(#123F35,#f3eedf);--soft:light-dark(#FAF3E5,#123F35);--line:light-dark(#e6dcc3,#24584a);
---deep:#123F35;--deep2:light-dark(#123F35,#DDBB79);--green:#287D65;--green2:light-dark(#287D65,#8fd1b8);--sage:#A8BBA0;--gold:#DDBB79;--cream:#FAF3E5;
---mute:light-dark(#4f6b62,#bfcdbf)}
+--bg:light-dark(#FFFBF5,#24120A);--ink:light-dark(#8A2E0C,#f3eedf);--soft:light-dark(#FDF3E7,#8A2E0C);--line:light-dark(#e6dcc3,#7A3A1C);
+--deep:#8A2E0C;--deep2:light-dark(#8A2E0C,#F7B267);--green:#E0661B;--green2:light-dark(#B8480F,#F7B267);--sage:#F4E1C1;--gold:#F7B267;--cream:#FDF3E7;
+--mute:light-dark(#6b5a48,#E8C9B5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -30,6 +30,11 @@ html[lang=es] .en,html[lang=en] .es{display:none}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:12px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* franja superior y antetítulos */
+.topbar{background:#5E1F08;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;text-align:center;padding:7px 16px;text-transform:uppercase}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green2);margin-bottom:10px}
+.spec .eyebrow{color:var(--gold)}
+.hero .eyebrow{color:#B8480F}
 /* navegación */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 95%,transparent);backdrop-filter:blur(8px);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
@@ -41,23 +46,23 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .lang{border:1.5px solid #ffffff88;background:none;color:#fff;border-radius:999px;padding:8px 14px;font:700 14px "DM Sans";cursor:pointer;min-height:40px}
 .lang:hover{background:#fff;color:var(--deep)}
 /* portada */
-.hero{background:linear-gradient(170deg,#FAF3E5 0%,#A8BBA0 52%,#7fa58f 100%);color:var(--deep);position:relative;overflow:hidden}
+.hero{background:linear-gradient(170deg,#FDF3E7 0%,#F4E1C1 52%,#F7B267 100%);color:var(--deep);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(52px,7.2vw,96px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
-.hero .sub{font:800 clamp(20px,2.4vw,28px) Archivo,sans-serif;text-transform:uppercase;margin:10px 0 16px;color:var(--green)}
-.hero p.t{font-size:18px;max-width:46ch;color:#123F35}
+.hero .sub{font:800 clamp(20px,2.4vw,28px) Archivo,sans-serif;text-transform:uppercase;margin:10px 0 16px;color:#B8480F}
+.hero p.t{font-size:18px;max-width:46ch;color:#8A2E0C}
 .origin{display:inline-block;margin-top:6px;background:var(--deep);color:var(--gold);font-weight:700;letter-spacing:.02em;padding:4px 12px;border-radius:999px;font-size:14px}
-.slogan{display:block;margin-top:10px;font-weight:500;font-style:italic;color:#1d4d41}
+.slogan{display:block;margin-top:10px;font-weight:500;font-style:italic;color:#6A2409}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px "DM Sans";text-decoration:none;border:0;cursor:pointer}
-.btn.p{background:var(--deep);color:#fff}.btn.p:hover{background:#0a2a23}
-.btn.v{background:var(--green);color:#fff}.btn.v:hover{background:#1f6652}
+.btn.p{background:var(--deep);color:#fff}.btn.p:hover{background:#6A2409}
+.btn.v{background:var(--green);color:#fff}.btn.v:hover{background:#A8390F}
 .btn.g{background:#ffffffcc;color:var(--deep)}.btn.g:hover{background:#fff}
 .btn:focus-visible,.lang:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-weight:700;color:#123F35}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-weight:700;color:#8A2E0C}
 .facts b{display:block;font:900 26px Archivo,sans-serif;color:var(--deep)}
 .facts span{font-size:14px;font-weight:500}.facts b span{font:inherit}
-.scene{position:relative;aspect-ratio:4/5;max-height:600px;width:min(100%,480px);justify-self:center;border-radius:32px;overflow:hidden;box-shadow:0 0 0 6px #ffffff66,0 30px 60px -24px #123F3599;background:var(--cream)}
+.scene{position:relative;aspect-ratio:4/5;max-height:600px;width:min(100%,480px);justify-self:center;border-radius:32px;overflow:hidden;box-shadow:0 0 0 6px #ffffff66,0 30px 60px -24px #8A2E0C99;background:var(--cream)}
 .scene img{width:100%;height:100%;object-fit:cover;display:block}
 .seal{position:absolute;right:16px;top:16px;background:var(--gold);color:var(--deep);border-radius:999px;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:900 26px/1 Archivo,sans-serif;transform:rotate(8deg);box-shadow:0 10px 20px -8px #0006}
 .seal small{display:block;font:700 11px/1.2 "DM Sans";margin-top:4px}
@@ -65,16 +70,17 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 /* catálogo */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
 .card{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card .art{height:170px;border-radius:16px;background:linear-gradient(160deg,#A8BBA0,#287D65);display:grid;place-items:center;overflow:hidden}
+.card .art{height:170px;border-radius:16px;background:linear-gradient(160deg,#F4E1C1,#E0661B);display:grid;place-items:center;overflow:hidden}
 .card .art svg{height:150px;width:auto}
 .price{font:900 32px Archivo,sans-serif;color:var(--green2);white-space:nowrap}
 .price small{display:block;white-space:normal;font:500 14px "DM Sans";color:var(--mute)}
-.tag{align-self:flex-start;background:var(--gold);color:#3a2a00;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.tag{align-self:flex-start;background:#F4C430;color:#3a2a00;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.card .tag{background:#F4C430;color:#3a2a00}
 .card ul{margin:0;padding-left:18px;color:var(--mute)}
 .card .btn{margin-top:auto}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top}td.r,th.r{text-align:right}
 /* ficha */
-.spec{background:var(--deep);color:#e6efe8}
+.spec{background:var(--deep);color:#FBEDE3}
 .spec h2{color:#fff}
 .spec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin:22px 0 0}
@@ -92,21 +98,57 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 .ing b{display:block;font:900 26px Archivo,sans-serif;color:var(--gold)}
 .labelimg{margin:18px 0 0;background:#ffffff12;border-radius:14px;padding:10px}
 .labelimg img{display:block;width:100%;border-radius:8px}
-.labelimg figcaption{font-size:13px;color:#bcd0c6;margin-top:8px}
+.labelimg figcaption{font-size:13px;color:#F0CDB5;margin-top:8px}
 /* origen */
 .origin-sec .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
 .route{display:grid;margin-top:20px}
 .stop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
 .stop:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:3px;background:var(--green)}
 .dot{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:900 16px Archivo,sans-serif}
-.stop:first-child .dot{background:var(--gold);color:#3a2a00}
+.stop:first-child .dot{background:var(--gold);color:#4A1A05}
 .stop:last-child .dot{background:var(--deep)}
 .stop b{display:block;font-size:17px}
 .stop span{color:var(--mute)}
-.alt{background:linear-gradient(#FAF3E5,#A8BBA0);border-radius:26px;overflow:hidden}
+.alt{background:linear-gradient(#FDF3E7,#F4E1C1);border-radius:26px;overflow:hidden}
 .alt svg{display:block;width:100%;height:auto}
+/* misión, visión, valores, video */
+.origin-sec .about{margin-top:clamp(40px,6vw,72px);align-items:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mvcard{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.mvcard h3{font-size:clamp(22px,2.4vw,28px);font-weight:900;text-transform:uppercase;color:var(--deep2)}
+.mvcard p{font-size:17px;margin:0}
+.origin-sec .vals{grid-column:1/-1;background:var(--deep);color:#FBEDE3;border-radius:22px;padding:24px}
+.vals h3{font-size:clamp(22px,2.4vw,28px);font-weight:900;text-transform:uppercase;color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.vgrid div{background:#ffffff12;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.origin-sec .media{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.video{width:100%;display:block;border-radius:22px;background:#000;aspect-ratio:848/478;box-shadow:0 0 0 6px var(--soft)}
+.vcap{font-size:13px;color:var(--mute);margin-top:10px}
+.origin-sec .gwrap{display:block;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery figure{margin:0;position:relative;border-radius:16px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gallery figcaption{position:absolute;left:10px;bottom:10px}
+/* exportación */
+.export{background:var(--soft)}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:8px}
+.ruta{margin:28px 0 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px}
+.ruta img{display:block;width:100%;height:auto;border-radius:12px}
+.ruta figcaption{font-size:13px;color:#6b5a48;margin-top:8px}
+.xfacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.xfacts div{background:var(--deep);color:#FBEDE3;border-radius:18px;padding:16px;font-size:14px}
+.xfacts b{display:block;font:900 28px Archivo,sans-serif;color:var(--gold);white-space:nowrap}
+.xfacts b span{font:inherit;color:inherit}
+.xnote{font-size:13px;color:var(--mute);margin-top:14px}
+.roadmap{margin-top:20px;border:2px dashed var(--line);border-radius:22px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.roadmap p{margin:0;color:var(--mute)}
+.roadmap .tag{background:var(--sage);color:var(--deep)}
+.zoom{cursor:zoom-in}
+dialog.lbox{border:0;border-radius:18px;padding:12px;max-width:min(96vw,1400px);background:#fff}
+dialog.lbox::backdrop{background:#5E1F08cc}
+dialog.lbox img{display:block;width:100%;height:auto;border-radius:10px}
+dialog.lbox .btn{margin-top:10px}
 /* lote */
-.trace{background:var(--soft)}
+.trace{background:var(--bg)}
 .trace .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
 .lookup{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 input,select,textarea{font:16px "DM Sans";color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
@@ -116,9 +158,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:500 14px "DM Sans";cursor:pointer;min-height:40px}
 .chip:hover{border-color:var(--green)}
 .lot{background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.lot .top{background:linear-gradient(120deg,#287D65,#123F35);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.lot .top{background:linear-gradient(120deg,#E0661B,#8A2E0C);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .lot .top b{font:900 26px Archivo,sans-serif;letter-spacing:.02em}
-.ok{background:var(--gold);color:#3a2a00;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.ok{background:#F4C430;color:#3a2a00;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
 .lot dl{margin:0;padding:18px 22px}
 .lot .dl dt{color:var(--green2)}
 .steps{list-style:none;margin:0;padding:0 22px 20px;display:grid;gap:8px}
@@ -133,33 +175,36 @@ label{display:grid;gap:6px;font-weight:700;font-size:15px}
 .full{grid-column:1/-1}
 .req{color:var(--green2)}
 .err{color:#b3261e;font-weight:500;font-size:14px}
-.sum{position:sticky;top:84px;background:var(--deep);color:#e6efe8;border-radius:22px;padding:24px}
+.sum{position:sticky;top:84px;background:var(--deep);color:#FBEDE3;border-radius:22px;padding:24px}
 .sum h3{color:#fff;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff22}
 .row span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .total{font:900 clamp(32px,4vw,44px) Archivo,sans-serif;color:var(--gold);margin-top:12px;white-space:nowrap}
-.note{font-size:13px;color:#b9cfc4;margin-top:10px}
-.done{grid-column:1/-1;background:#eaf4ee;color:#123F35;border:1px solid #A8BBA0;border-radius:16px;padding:16px 18px}
+.note{font-size:13px;color:#F0CDB5;margin-top:10px}
+.done{grid-column:1/-1;background:#FFF4EA;color:#8A2E0C;border:1px solid #F4E1C1;border-radius:16px;padding:16px 18px}
 .done pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:#fff;border-radius:10px;padding:12px;margin:10px 0;max-height:260px;overflow:auto}
 /* pie */
-footer{background:#0b2a23;color:#d7e3db}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer{background:#5E1F08;color:#F6E3D6}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer a.fl{display:block;text-decoration:none;color:#F6E3D6;padding:3px 0}footer a.fl:hover{color:var(--gold)}
 footer b{color:#fff}
 footer .logo img{height:44px}
-footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:16px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr}.spec .wrap,.origin-sec .wrap,.trace .wrap,.quote .grid{grid-template-columns:1fr}.sum{position:static}footer .wrap{grid-template-columns:1fr}.card .art{height:140px}.card .art svg{height:124px}}
+footer .small{font-size:13px;color:#E8BFA5;margin-top:24px;grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:16px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.spec .wrap,.origin-sec .wrap,.trace .wrap,.quote .grid{grid-template-columns:1fr}.xgrid{grid-template-columns:1fr}.xfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.origin-sec .about,.origin-sec .media{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.sum{position:static}footer .wrap{grid-template-columns:1fr}.card .art{height:140px}.card .art svg{height:124px}}
 @media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.scene{max-height:440px;order:2}.links a{padding:8px 9px;font-size:14px}}
-@media(max-width:600px){form.q{grid-template-columns:1fr}.ing{grid-template-columns:1fr}.links{margin-left:0}.dl{grid-template-columns:1fr;gap:2px 0}.dl dd{margin-bottom:8px}th,td{padding:8px 10px;font-size:14px}}
+@media(max-width:600px){form.q{grid-template-columns:1fr}.ing{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.links{margin-left:0}.dl{grid-template-columns:1fr;gap:2px 0}.dl dd{margin-bottom:8px}th,td{padding:8px 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="topbar"><span class="es">Origen peruano · Propuesta de exportación 2027 · Arequipa, Perú</span><span class="en">Peruvian origin · Export proposal 2027 · Arequipa, Peru</span></div>
 <nav aria-label="Principal"><div class="wrap">
   <a class="logo" href="#top"><img src="img/logo-vertical.jpg" alt="">LUKAY</a>
   <div class="links">
     <a href="#catalogo"><span class="es">Catálogo</span><span class="en">Catalog</span></a>
     <a href="#producto"><span class="es">Producto</span><span class="en">Product</span></a>
     <a href="#origen"><span class="es">Origen</span><span class="en">Origin</span></a>
+    <a href="#exportacion"><span class="es">Exportación</span><span class="en">Export</span></a>
     <a href="#lote"><span class="es">Rastrear lote</span><span class="en">Trace a lot</span></a>
     <a href="#cotizar"><span class="es">Cotizar</span><span class="en">Get a quote</span></a>
     <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Change language">ES</button>
@@ -168,6 +213,7 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
+    <div class="eyebrow"><span class="es">LUKAY Andean Foods · Perú</span><span class="en">LUKAY Andean Foods · Peru</span></div>
     <h1>LUKAY</h1>
     <div class="sub"><span class="es">Manjar blanco de lúcuma</span><span class="en">Lúcuma milk caramel</span></div>
     <p class="t"><span class="es">Manjar blanco de cocción lenta, hecho con leche fresca del sur del Perú y 19 % de pulpa de lúcuma. Sin conservantes ni colorantes, en frasco de vidrio de 250 g, listo para untar, rellenar o acompañar postres.</span><span class="en">Slow-cooked milk caramel made with fresh milk from southern Peru and 19% lúcuma pulp. No preservatives or colorants, in a 250 g glass jar, ready to spread, fill or top desserts.</span></p>
@@ -180,7 +226,8 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
     <div class="facts">
       <div><b>250 g</b><span class="es">por frasco de vidrio</span><span class="en">per glass jar</span></div>
       <div><b>19 %</b><span class="es">de pulpa de lúcuma</span><span class="en">lúcuma pulp</span></div>
-      <div><b>12 <span class="es">meses</span><span class="en">months</span></b><span class="es">de vida útil, sin frío</span><span class="en">shelf life, no fridge</span></div>
+      <div><b>5</b><span class="es">ingredientes en la fórmula</span><span class="en">ingredients in the formula</span></div>
+      <div><b>12 <span class="es">meses</span><span class="en">months</span></b><span class="es">de vida útil objetivo, sin frío</span><span class="en">target shelf life, no fridge</span></div>
     </div>
   </div>
   <div class="scene">
@@ -190,18 +237,19 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
 </div></header>
 
 <section class="band" id="catalogo"><div class="wrap">
+  <div class="eyebrow"><span class="es">01 / Oferta comercial</span><span class="en">01 / Commercial offer</span></div>
   <h2><span class="es">Catálogo</span><span class="en">Catalog</span></h2>
   <p class="lead"><span class="es">Precios de exportación FOB Callao (Incoterms® 2020): USD 4,91 por frasco. El flete, el seguro, los derechos y las tasas de importación de EE. UU. corren por cuenta del importador.</span><span class="en">Export prices FOB Callao (Incoterms® 2020): US$ 4.91 per jar. Freight, insurance, US duties and import fees are paid by the importer.</span></p>
   <div class="grid3">
     <article class="card">
-      <div class="art"><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="34" y="14" width="52" height="16" rx="4" fill="#123F35"/><rect x="30" y="28" width="60" height="8" rx="3" fill="#0b2a23"/><path d="M28 40h64l6 12v74a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V52z" fill="#FAF3E5" opacity=".95"/><path d="M28 40h64l6 12v74a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V52z" fill="#DDBB79" opacity=".55"/><rect x="22" y="66" width="76" height="46" fill="#123F35"/><text x="60" y="88" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="17" fill="#FAF3E5">LUKAY</text><text x="60" y="103" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="8" fill="#DDBB79">LÚCUMA · 250 g</text><path d="M32 48v70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/></svg></div>
+      <div class="art"><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="34" y="14" width="52" height="16" rx="4" fill="#8A2E0C"/><rect x="30" y="28" width="60" height="8" rx="3" fill="#5E1F08"/><path d="M28 40h64l6 12v74a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V52z" fill="#FDF3E7" opacity=".95"/><path d="M28 40h64l6 12v74a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V52z" fill="#F7B267" opacity=".55"/><rect x="22" y="66" width="76" height="46" fill="#8A2E0C"/><text x="60" y="88" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="17" fill="#FDF3E7">LUKAY</text><text x="60" y="103" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="8" fill="#F7B267">LÚCUMA · 250 g</text><path d="M32 48v70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/></svg></div>
       <span class="tag"><span class="es">Unidad de venta</span><span class="en">Retail unit</span></span>
       <h3><span class="es">Frasco LUKAY de 250 g</span><span class="en">LUKAY 250 g jar</span></h3>
       <div class="price" id="p1">USD 13,99 <small><span class="es">precio sugerido al público en EE. UU.</span><span class="en">suggested US retail price</span></small></div>
       <ul><li><span class="es">Frasco de vidrio, tapa metálica y banda de garantía</span><span class="en">Glass jar, metal lid and tamper band</span></li><li><span class="es">Etiqueta bilingüe inglés–español, «Product of Peru»</span><span class="en">English–Spanish label, “Product of Peru”</span></li><li><span class="es">Contiene leche</span><span class="en">Contains milk</span></li></ul>
     </article>
     <article class="card">
-      <div class="art"><svg viewBox="0 0 150 130" aria-hidden="true"><path d="M20 46l40-22h70l-40 22z" fill="#e9cf98"/><path d="M90 46l40-22v66l-40 22z" fill="#b89355"/><rect x="20" y="46" width="70" height="66" fill="#DDBB79"/><rect x="30" y="64" width="50" height="28" rx="4" fill="#123F35"/><text x="55" y="81" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="#FAF3E5">LUKAY</text><text x="55" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="8" fill="#3a2a00">12 × 250 g</text><path d="M55 46l40-22" stroke="#b89355" stroke-width="2"/></svg></div>
+      <div class="art"><svg viewBox="0 0 150 130" aria-hidden="true"><path d="M20 46l40-22h70l-40 22z" fill="#e9cf98"/><path d="M90 46l40-22v66l-40 22z" fill="#b89355"/><rect x="20" y="46" width="70" height="66" fill="#F7B267"/><rect x="30" y="64" width="50" height="28" rx="4" fill="#8A2E0C"/><text x="55" y="81" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="#FDF3E7">LUKAY</text><text x="55" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="8" fill="#4A1A05">12 × 250 g</text><path d="M55 46l40-22" stroke="#b89355" stroke-width="2"/></svg></div>
       <span class="tag"><span class="es">Mayorista</span><span class="en">Wholesale</span></span>
       <h3><span class="es">Caja de 12 frascos</span><span class="en">Case of 12 jars</span></h3>
       <div class="price" id="p2">USD 58,92 <small><span class="es">FOB Callao · USD 4,91 por frasco</span><span class="en">FOB Callao · US$ 4.91 per jar</span></small></div>
@@ -209,7 +257,7 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
       <a class="btn p" href="#cotizar" data-cases="50"><span class="es">Cotizar cajas</span><span class="en">Quote cases</span></a>
     </article>
     <article class="card">
-      <div class="art"><svg viewBox="0 0 150 140" aria-hidden="true"><g fill="#DDBB79" stroke="#b89355" stroke-width="1.5"><rect x="22" y="22" width="34" height="24"/><rect x="58" y="22" width="34" height="24"/><rect x="94" y="22" width="34" height="24"/><rect x="22" y="48" width="34" height="24"/><rect x="58" y="48" width="34" height="24"/><rect x="94" y="48" width="34" height="24"/><rect x="22" y="74" width="34" height="24"/><rect x="58" y="74" width="34" height="24"/><rect x="94" y="74" width="34" height="24"/></g><rect x="62" y="54" width="26" height="12" rx="2" fill="#123F35"/><text x="75" y="63" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="7" fill="#FAF3E5">LUKAY</text><rect x="16" y="100" width="118" height="7" fill="#8a6a3a"/><rect x="20" y="107" width="12" height="9" fill="#6f5430"/><rect x="69" y="107" width="12" height="9" fill="#6f5430"/><rect x="118" y="107" width="12" height="9" fill="#6f5430"/><rect x="16" y="116" width="118" height="6" fill="#8a6a3a"/><path d="M18 20h114v80H18z" fill="#fff" opacity=".12"/></svg></div>
+      <div class="art"><svg viewBox="0 0 150 140" aria-hidden="true"><g fill="#F7B267" stroke="#b89355" stroke-width="1.5"><rect x="22" y="22" width="34" height="24"/><rect x="58" y="22" width="34" height="24"/><rect x="94" y="22" width="34" height="24"/><rect x="22" y="48" width="34" height="24"/><rect x="58" y="48" width="34" height="24"/><rect x="94" y="48" width="34" height="24"/><rect x="22" y="74" width="34" height="24"/><rect x="58" y="74" width="34" height="24"/><rect x="94" y="74" width="34" height="24"/></g><rect x="62" y="54" width="26" height="12" rx="2" fill="#8A2E0C"/><text x="75" y="63" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="7" fill="#FDF3E7">LUKAY</text><rect x="16" y="100" width="118" height="7" fill="#8a6a3a"/><rect x="20" y="107" width="12" height="9" fill="#6f5430"/><rect x="69" y="107" width="12" height="9" fill="#6f5430"/><rect x="118" y="107" width="12" height="9" fill="#6f5430"/><rect x="16" y="116" width="118" height="6" fill="#8a6a3a"/><path d="M18 20h114v80H18z" fill="#fff" opacity=".12"/></svg></div>
       <span class="tag"><span class="es">Pallet completo</span><span class="en">Full pallet</span></span>
       <h3><span class="es">Pallet de 80 cajas</span><span class="en">Pallet of 80 cases</span></h3>
       <div class="price" id="p3">USD 4 713,60 <small><span class="es">FOB Callao · 960 frascos</span><span class="en">FOB Callao · 960 jars</span></small></div>
@@ -217,13 +265,14 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
       <a class="btn p" href="#cotizar" data-cases="80"><span class="es">Cotizar pallets</span><span class="en">Quote pallets</span></a>
     </article>
   </div>
-
+  <div class="roadmap"><span class="tag"><span class="es">Portafolio futuro · aún no disponible</span><span class="en">Future portfolio · not yet available</span></span><p><span class="es">LUKAY Familiar 450 g y LUKAY Food Service 1 kg (año 2); LUKAY Menos Azúcar 250 g, con 30 % menos azúcar añadido (año 3).</span><span class="en">LUKAY Family 450 g and LUKAY Food Service 1 kg (year 2); LUKAY Reduced Sugar 250 g, with 30% less added sugar (year 3).</span></p></div>
 </div></section>
 
 <section class="spec band" id="producto"><div class="wrap">
   <div>
+    <div class="eyebrow"><span class="es">02 / Ficha del producto</span><span class="en">02 / Product sheet</span></div>
     <h2><span class="es">Ficha del producto</span><span class="en">Product sheet</span></h2>
-    <p class="lead" style="color:#cfe0d6"><span class="es">Dulce de leche cremoso, color caramelo claro, con el aroma y el sabor de la lúcuma de seda arequipeña.</span><span class="en">Creamy milk caramel, light caramel in color, with the aroma and flavor of Arequipa lúcuma.</span></p>
+    <p class="lead" style="color:#F6DCCB"><span class="es">Dulce de leche cremoso, color caramelo claro, con el aroma y el sabor de la lúcuma de seda arequipeña.</span><span class="en">Creamy milk caramel, light caramel in color, with the aroma and flavor of Arequipa lúcuma.</span></p>
     <div class="ing">
       <div><b>19 %</b><span class="es">de pulpa de lúcuma</span><span class="en">lúcuma pulp</span></div>
       <div><b>250 g</b><span class="es">de contenido neto</span><span class="en">net weight</span></div>
@@ -231,53 +280,85 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
     </div>
     <dl class="dl">
       <dt><span class="es">Ingredientes</span><span class="en">Ingredients</span></dt><dd><span class="es">Leche fresca entera, azúcar, pulpa de lúcuma (19 %), jarabe de glucosa y bicarbonato de sodio.</span><span class="en">Fresh whole milk, sugar, lúcuma pulp (19%), glucose syrup and sodium bicarbonate.</span></dd>
-      <dt><span class="es">Alérgenos</span><span class="en">Allergens</span></dt><dd><span class="es">Contiene leche.</span><span class="en">Contains milk.</span></dd>
+      <dt>SKU</dt><dd>LK-250 · LUKAY Clásico</dd>
+      <dt><span class="es">Alérgenos</span><span class="en">Allergens</span></dt><dd><span class="es">Contiene leche y lactosa.</span><span class="en">Contains milk and lactose.</span></dd>
+      <dt><span class="es">Envase</span><span class="en">Container</span></dt><dd><span class="es">Frasco hexagonal de vidrio flint de 230 mL, boca twist-off de 63 mm y tapa metálica verde oliva.</span><span class="en">Hexagonal 230 mL flint glass jar, 63 mm twist-off finish and olive-green metal lid.</span></dd>
       <dt><span class="es">Proceso</span><span class="en">Process</span></dt><dd><span class="es">Cocción lenta por lotes, llenado en caliente y cierre al vacío.</span><span class="en">Slow-cooked in batches, hot-filled and vacuum-sealed.</span></dd>
-      <dt><span class="es">Vida útil</span><span class="en">Shelf life</span></dt><dd><span class="es">12 meses sin refrigerar; refrigerar después de abrir.</span><span class="en">12 months unrefrigerated; refrigerate after opening.</span></dd>
+      <dt><span class="es">Vida útil</span><span class="en">Shelf life</span></dt><dd><span class="es">12 meses sin refrigerar (objetivo, sujeto a validación); refrigerar después de abrir.</span><span class="en">12 months unrefrigerated (target, pending validation); refrigerate after opening.</span></dd>
+      <dt><span class="es">Conservación</span><span class="en">Storage</span></dt><dd><span class="es">Lugar fresco y seco (10–25 °C), sin cadena de frío.</span><span class="en">Cool, dry place (10–25 °C), no cold chain.</span></dd>
       <dt><span class="es">Partida</span><span class="en">HS code</span></dt><dd>1901.90.20.00</dd>
       <dt><span class="es">Condiciones</span><span class="en">Trade terms</span></dt><dd><span class="es">FOB Callao; CFR, CIF y DAP a solicitud (Incoterms® 2020). Contenedor de 20 pies Callao–Nueva York, 11,5 días de tránsito.</span><span class="en">FOB Callao; CFR, CIF and DAP on request (Incoterms® 2020). 20 ft container Callao–New York, 11.5 days in transit.</span></dd>
     </dl>
-    <figure class="labelimg"><img src="img/etiqueta.jpg" alt="Etiqueta bilingüe de LUKAY con información nutricional, alérgenos y código de barras" loading="lazy"><figcaption><span class="es">Etiqueta bilingüe del frasco, con Nutrition Facts, alérgenos, lote y código de barras.</span><span class="en">Bilingual jar label with Nutrition Facts, allergens, lot code and barcode.</span></figcaption></figure>
+    <figure class="labelimg"><img class="zoom" tabindex="0" data-zoom="img/etiqueta.jpg" src="img/etiqueta.jpg" alt="Etiqueta bilingüe de LUKAY con información nutricional, alérgenos y código de barras" loading="lazy"><figcaption><span class="es">Etiqueta bilingüe preliminar, con Nutrition Facts, alérgenos, lote y código de barras. Pulsa para ampliar.</span><span class="en">Preliminary bilingual label with Nutrition Facts, allergens, lot code and barcode. Click to enlarge.</span></figcaption></figure>
   </div>
   <div>
     <div class="nf" aria-label="Información nutricional">
       <h3><span class="es">Información nutricional</span><span class="en">Nutrition Facts</span></h3>
       <table><thead><tr><th></th><th class="r">100 g</th><th class="r"><span class="es">Porción 40 g</span><span class="en">Serving 40 g</span></th></tr></thead><tbody id="nfRows"></tbody></table>
-      <p style="font-size:13px;margin-top:8px;color:#444"><span class="es">Valores estimados a partir de la formulación referencial. Se comunica como un dulce de consumo moderado.</span><span class="en">Values estimated from the reference formula. Marketed as a treat to enjoy in moderation.</span></p>
+      <p style="font-size:13px;margin-top:8px;color:#444"><span class="es">Valores calculados de la formulación (Tabla 73 del informe), pendientes de análisis de laboratorio. Se comunica como un dulce de consumo moderado.</span><span class="en">Values calculated from the formula (Table 73 of the report), pending lab analysis. Marketed as a treat to enjoy in moderation.</span></p>
     </div>
-    <figure class="labelimg"><img src="img/embalaje.jpg" alt="Frasco, caja de 12 frascos y pallet de 80 cajas" loading="lazy"><figcaption><span class="es">Tres niveles de protección: frasco de vidrio, caja corrugada de 12 frascos y pallet de 80 cajas.</span><span class="en">Three levels of protection: glass jar, corrugated case of 12 jars and pallet of 80 cases.</span></figcaption></figure>
+    <figure class="labelimg"><img class="zoom" tabindex="0" data-zoom="img/embalaje.jpg" src="img/embalaje.jpg" alt="Frasco, caja de 12 frascos y pallet de 80 cajas" loading="lazy"><figcaption><span class="es">Tres niveles de protección: frasco de vidrio, caja corrugada de 12 frascos y pallet de 80 cajas.</span><span class="en">Three levels of protection: glass jar, corrugated case of 12 jars and pallet of 80 cases.</span></figcaption></figure>
   </div>
 </div></section>
 
 <section class="band origin-sec" id="origen"><div class="wrap">
   <div>
-    <h2><span class="es">De Arequipa a Nueva York</span><span class="en">From Arequipa to New York</span></h2>
-    <p class="lead"><span class="es">La lúcuma es una fruta andina de pulpa amarilla y harinosa, con sabor a caramelo y arce. En Arequipa la unimos a la leche fresca de la campiña y la cocinamos lentamente, como el manjar de siempre.</span><span class="en">Lúcuma is an Andean fruit with yellow, floury flesh and a caramel-maple flavor. In Arequipa we combine it with fresh milk from the countryside and cook it slowly, like traditional manjar.</span></p>
-    <div class="route">
-      <div class="stop"><div class="dot">1</div><div><b><span class="es">Campiña de Arequipa</span><span class="en">Arequipa countryside</span></b><span class="es">Leche fresca de ganaderos de Majes y La Joya y pulpa de lúcuma pasteurizada</span><span class="en">Fresh milk from Majes and La Joya farmers and pasteurized lúcuma pulp</span></div></div>
-      <div class="stop"><div class="dot">2</div><div><b>Río Seco, Cerro Colorado</b><span class="es">Cocción lenta, llenado en caliente, etiquetado y liberación de cada lote</span><span class="en">Slow cooking, hot-filling, labeling and release of every lot</span></div></div>
-      <div class="stop"><div class="dot">3</div><div><b><span class="es">Puerto del Callao</span><span class="en">Port of Callao</span></b><span class="es">Despacho de exportación y un contenedor de 20 pies al mes, entregado a bordo (FOB)</span><span class="en">Export clearance and one 20 ft container a month, delivered on board (FOB)</span></div></div>
-      <div class="stop"><div class="dot">4</div><div><b><span class="es">Nueva York–Nueva Jersey</span><span class="en">New York–New Jersey</span></b><span class="es">11,5 días de tránsito hasta Peruvian Import Co. Inc., que distribuye a supermercados hispanos, bodegas y tiendas gourmet</span><span class="en">11.5 days in transit to Peruvian Import Co. Inc., which supplies Hispanic supermarkets, grocers and gourmet stores</span></div></div>
-    </div>
+    <div class="eyebrow"><span class="es">03 / Nuestro origen</span><span class="en">03 / Our origin</span></div>
+    <h2><span class="es">De la tierra del Misti al mundo</span><span class="en">From the land of the Misti to the world</span></h2>
+    <p class="lead"><span class="es">LUKAY Andean Foods es la marca de Agroindustrias Sillar del Misti S.A.C., una agroindustria arequipeña que une la leche fresca del sur del Perú con la lúcuma de nuestros valles.</span><span class="en">LUKAY Andean Foods is the brand of Agroindustrias Sillar del Misti S.A.C., an Arequipa agribusiness that brings together fresh milk from southern Peru and lúcuma from our valleys.</span></p>
+    <p class="lead"><span class="es">La lúcuma es una fruta andina de pulpa amarilla y harinosa, con sabor a caramelo y arce. La cocinamos lentamente con leche de la campiña, como el manjar de siempre.</span><span class="en">Lúcuma is an Andean fruit with yellow, floury flesh and a caramel-maple flavor. We cook it slowly with fresh country milk, like traditional manjar.</span></p>
   </div>
-  <div class="alt"><svg viewBox="0 0 400 300" role="img" aria-label="Ruta marítima del Callao a Nueva York">
+  <div><video class="video" controls playsinline preload="metadata" poster="img/video-poster.jpg"><source src="img/video.mp4" type="video/mp4"></video>
+  <p class="vcap"><span class="es">Video institucional LUKAY: de Arequipa al anaquel en Estados Unidos (1 min 40 s).</span><span class="en">LUKAY brand video: from Arequipa to the US shelf (1 min 40 s).</span></p></div>
+</div>
+<div class="wrap about">
+  <article class="mvcard"><span class="tag"><span class="es">Misión</span><span class="en">Mission</span></span><h3><span class="es">Lo que hacemos</span><span class="en">What we do</span></h3><p><span class="es">Elaborar y exportar manjar blanco de lúcuma de cocción lenta, con leche fresca de Arequipa y fruta peruana de calidad, que lleve a los hogares y negocios del mundo un sabor andino auténtico, seguro y responsable, generando valor para nuestros clientes, colaboradores, proveedores y socios.</span><span class="en">To make and export slow-cooked lúcuma milk caramel, with fresh milk from Arequipa and quality Peruvian fruit, bringing homes and businesses around the world an authentic, safe and responsible Andean flavor, while creating value for our customers, employees, suppliers and partners.</span></p></article>
+  <article class="mvcard"><span class="tag"><span class="es">Visión</span><span class="en">Vision</span></span><h3><span class="es">A dónde vamos</span><span class="en">Where we are going</span></h3><p><span class="es">Al 2031, ser la marca peruana de referencia en dulces untables a base de frutas andinas en al menos tres mercados internacionales, reconocida por su calidad, autenticidad y trabajo con productores del sur del Perú.</span><span class="en">By 2031, to be the leading Peruvian brand of Andean-fruit spreads in at least three international markets, recognized for its quality, authenticity and work with producers from southern Peru.</span></p></article>
+  <div class="vals"><h3><span class="es">Nuestros valores</span><span class="en">Our values</span></h3><div class="vgrid"><div><span class="tag"><span class="es">Inocuidad primero</span><span class="en">Food safety first</span></span><span class="es">Ningún lote sale de planta sin liberación de calidad; cualquier colaborador puede detener la línea ante un riesgo.</span><span class="en">No lot leaves the plant without quality release; any worker can stop the line if there is a risk.</span></div><div><span class="tag"><span class="es">Autenticidad</span><span class="en">Authenticity</span></span><span class="es">Declarar con exactitud ingredientes, porcentajes y origen; no usar saborizantes que imiten la lúcuma.</span><span class="en">Declare ingredients, percentages and origin accurately; no flavorings that imitate lúcuma.</span></div><div><span class="tag"><span class="es">Compromiso con el cliente</span><span class="en">Customer commitment</span></span><span class="es">Responder consultas de importadores en menos de 24 horas y cumplir fechas de embarque.</span><span class="en">Answer importer inquiries within 24 hours and meet shipping dates.</span></div><div><span class="tag"><span class="es">Comercio justo con el productor</span><span class="en">Fair trade with producers</span></span><span class="es">Pagar precios acordados en plazos cortos y premiar la calidad de leche y pulpa.</span><span class="en">Pay agreed prices promptly and reward milk and pulp quality.</span></div><div><span class="tag"><span class="es">Mejora continua</span><span class="en">Continuous improvement</span></span><span class="es">Medir indicadores, analizar no conformidades y aplicar acciones correctivas.</span><span class="en">Measure indicators, analyze nonconformities and apply corrective actions.</span></div><div><span class="tag"><span class="es">Responsabilidad ambiental</span><span class="en">Environmental responsibility</span></span><span class="es">Reducir el consumo de agua y vapor, gestionar el suero y efluentes, y preferir envases reciclables.</span><span class="en">Cut water and steam use, manage whey and effluents, and prefer recyclable packaging.</span></div></div></div>
+</div>
+<div class="wrap gwrap"><div class="gallery"><figure><img src="img/ingredientes.jpg" alt="Leche fresca y lúcuma, escena del video institucional de LUKAY" width="848" height="478"><figcaption class="tag"><span class="es">Leche fresca y lúcuma</span><span class="en">Fresh milk and lúcuma</span></figcaption></figure><figure><img src="img/coccion.jpg" alt="Cocción lenta, escena del video institucional de LUKAY" width="848" height="478"><figcaption class="tag"><span class="es">Cocción lenta</span><span class="en">Slow cooking</span></figcaption></figure><figure><img src="img/tienda.jpg" alt="En el anaquel, escena del video institucional de LUKAY" width="848" height="478"><figcaption class="tag"><span class="es">En el anaquel</span><span class="en">On the shelf</span></figcaption></figure></div></div>
+</section>
+
+<section class="band export" id="exportacion"><div class="wrap">
+  <div class="eyebrow"><span class="es">04 / Comercio internacional</span><span class="en">04 / International trade</span></div>
+  <h2><span class="es">De Arequipa a Nueva York–Nueva Jersey</span><span class="en">From Arequipa to New York–New Jersey</span></h2>
+  <p class="lead"><span class="es">Exportación marítima en contenedor de 20 pies bajo FOB Callao (Incoterms® 2020). El primer mercado es la costa este de Estados Unidos, con Passaic, Nueva Jersey, como zona de distribución del importador.</span><span class="en">Ocean export in a 20 ft container under FOB Callao (Incoterms® 2020). The first market is the US East Coast, with Passaic, New Jersey, as the importer’s distribution area.</span></p>
+  <div class="xgrid">
+    <div class="route">
+      <div class="stop"><div class="dot">1</div><div><b><span class="es">Planta LUKAY, Río Seco</span><span class="en">LUKAY plant, Río Seco</span></b><span class="es">Cerro Colorado, Arequipa: producción, liberación del lote y preparación de la carga</span><span class="en">Cerro Colorado, Arequipa: production, lot release and cargo preparation</span></div></div>
+      <div class="stop"><div class="dot">2</div><div><b><span class="es">Transporte interno</span><span class="en">Inland transport</span></b><span class="es">Camión Arequipa → Callao con el contenedor de 20 pies</span><span class="en">Truck Arequipa → Callao with the 20 ft container</span></div></div>
+      <div class="stop"><div class="dot">3</div><div><b><span class="es">Puerto del Callao</span><span class="en">Port of Callao</span></b><span class="es">Despacho aduanero y carga a bordo: aquí se transfiere el riesgo (FOB)</span><span class="en">Export clearance and loading on board: risk transfers here (FOB)</span></div></div>
+      <div class="stop"><div class="dot">4</div><div><b><span class="es">Puerto NY/NJ → Passaic, NJ</span><span class="en">NY/NJ port → Passaic, NJ</span></b><span class="es">11,5 días de tránsito marítimo; despacho de importación y entrega a Peruvian Import Co. Inc., que distribuye a supermercados hispanos, bodegas y tiendas gourmet</span><span class="en">11.5 days at sea; import clearance and delivery to Peruvian Import Co. Inc., which supplies Hispanic supermarkets, grocers and gourmet stores</span></div></div>
+    </div>
+    <div class="alt"><svg viewBox="0 0 400 300" role="img" aria-label="Ruta marítima del Callao a Nueva York">
     <path d="M0 0h400v300H0z" fill="none"/>
-    <path d="M60 300c10-40 30-70 60-90s30-60 10-90-10-60 30-80l40-10c20 10 10 40-10 60s-20 50 10 70 30 60 10 140z" fill="#287D65" opacity=".35"/>
-    <path d="M230 0c20 30 50 40 90 50s70 40 80 80v-130z" fill="#287D65" opacity=".35"/>
-    <path d="M118 222C150 170 170 150 200 140S270 120 300 70" fill="none" stroke="#123F35" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
-    <circle cx="136" cy="248" r="9" fill="#DDBB79" stroke="#123F35" stroke-width="3"/>
-    <circle cx="118" cy="222" r="9" fill="#287D65" stroke="#fff" stroke-width="3"/>
-    <circle cx="300" cy="70" r="11" fill="#123F35" stroke="#fff" stroke-width="3"/>
-    <g font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#123F35"><text x="152" y="256">Arequipa</text><text x="40" y="214">Callao</text><text x="250" y="48">New York</text></g>
-    <g font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#123F35"><rect x="196" y="150" width="96" height="26" rx="13" fill="#DDBB79"/><text x="244" y="167" text-anchor="middle" id="mapdays">11,5 días</text></g>
+    <path d="M60 300c10-40 30-70 60-90s30-60 10-90-10-60 30-80l40-10c20 10 10 40-10 60s-20 50 10 70 30 60 10 140z" fill="#E0661B" opacity=".35"/>
+    <path d="M230 0c20 30 50 40 90 50s70 40 80 80v-130z" fill="#E0661B" opacity=".35"/>
+    <path d="M118 222C150 170 170 150 200 140S270 120 300 70" fill="none" stroke="#8A2E0C" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <circle cx="136" cy="248" r="9" fill="#F7B267" stroke="#8A2E0C" stroke-width="3"/>
+    <circle cx="118" cy="222" r="9" fill="#E0661B" stroke="#fff" stroke-width="3"/>
+    <circle cx="300" cy="70" r="11" fill="#8A2E0C" stroke="#fff" stroke-width="3"/>
+    <g font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#8A2E0C"><text x="152" y="256">Arequipa</text><text x="40" y="214">Callao</text><text x="250" y="48">New York</text></g>
+    <g font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#8A2E0C"><rect x="196" y="150" width="96" height="26" rx="13" fill="#F7B267"/><text x="244" y="167" text-anchor="middle" id="mapdays">11,5 días</text></g>
   </svg></div>
+  </div>
+  <figure class="ruta"><img class="zoom" tabindex="0" data-zoom="img/ruta.jpg" src="img/ruta.jpg" alt="Corredor multimodal de exportación de LUKAY: planta, transporte interno, Callao, tránsito marítimo, puerto NY/NJ y almacén del importador" width="1253" height="564"><figcaption><span class="es">Corredor multimodal de exportación (Figura 29 del informe). Pulsa para ampliar.</span><span class="en">Multimodal export corridor (Figure 29 of the report). Click to enlarge.</span></figcaption></figure>
+  <div class="xfacts">
+    <div><b>20′</b><span class="es">contenedor seco FCL</span><span class="en">dry FCL container</span></div>
+    <div><b>11,5 <span class="es">días</span><span class="en">days</span></b><span class="es">tránsito Callao–Nueva York</span><span class="en">Callao–New York transit</span></div>
+    <div><b>1</b><span class="es">contenedor al mes (7 200 a 8 400 frascos)</span><span class="en">container a month (7,200 to 8,400 jars)</span></div>
+    <div><b class="n96">96 000</b><span class="es">frascos proyectados el año 1</span><span class="en">jars projected in year 1</span></div>
+    <div><b>FOB</b><span class="es">Callao · USD 4,91 por frasco</span><span class="en">Callao · US$ 4.91 per jar</span></div>
+  </div>
+  <p class="xnote"><span class="es">Cifras de planeamiento del proyecto. No hay reserva naviera, contrato de importación ni aprobación sanitaria confirmados.</span><span class="en">Planning figures from the project. No carrier booking, import contract or sanitary approval is confirmed.</span></p>
 </div></section>
 
 <section class="band trace" id="lote"><div class="wrap">
   <div>
+    <div class="eyebrow"><span class="es">05 / Trazabilidad</span><span class="en">05 / Traceability</span></div>
     <h2><span class="es">Rastrea tu lote</span><span class="en">Trace your lot</span></h2>
     <p class="lead"><span class="es">Cada etiqueta lleva un código QR que abre esta página. Escribe el código de lote impreso en la tapa o la etiqueta (formato L-AAMMDD-NN) para ver dónde y cuándo se elaboró tu frasco.</span><span class="en">Every label carries a QR code that opens this page. Type the lot code printed on the lid or label (format L-YYMMDD-NN) to see where and when your jar was made.</span></p>
-    <form class="lookup" id="lotForm"><input id="lotIn" aria-label="Código de lote" value="L-270115-01" autocomplete="off"><button class="btn p" type="submit"><span class="es">Buscar</span><span class="en">Search</span></button></form>
+    <form class="lookup" id="lotForm"><input id="lotIn" aria-label="Código de lote" value="L-261119-01" autocomplete="off"><button class="btn p" type="submit"><span class="es">Buscar</span><span class="en">Search</span></button></form>
     <div class="chips" id="chips"></div>
     <p style="font-size:13px;color:var(--mute);margin-top:14px"><span class="es">Lotes de demostración con datos de ejemplo. Calidad registra cada etapa durante el lote y lo libera después del análisis de laboratorio.</span><span class="en">Demo lots with sample data. Quality records each stage during the batch and releases the lot after the lab analysis.</span></p>
   </div>
@@ -285,6 +366,7 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
 </div></section>
 
 <section class="band quote" id="cotizar"><div class="wrap">
+  <div class="eyebrow"><span class="es">06 / Negocios internacionales</span><span class="en">06 / Business inquiries</span></div>
   <h2><span class="es">Solicita una cotización</span><span class="en">Request a quote</span></h2>
   <p class="lead"><span class="es">Indícanos dónde entregar y cuánto necesitas. El estimado se actualiza mientras escribes; el equipo de exportación confirma la cotización final.</span><span class="en">Tell us where to deliver and how much you need. The estimate updates as you type; the export team confirms the final quote.</span></p>
   <div class="grid">
@@ -325,8 +407,11 @@ footer .small{font-size:13px;color:#a9bfb3;margin-top:24px;grid-column:1/-1;bord
     <p style="margin-top:12px"><span class="es">Agroindustrias Sillar del Misti S.A.C. · LUKAY Andean Foods elabora manjar blanco de lúcuma en Arequipa, Perú, para el mercado estadounidense.</span><span class="en">Agroindustrias Sillar del Misti S.A.C. · LUKAY Andean Foods makes lúcuma milk caramel in Arequipa, Peru, for the US market.</span></p></div>
   <div><b><span class="es">Planta</span><span class="en">Plant</span></b><p>Parque Industrial de Río Seco, Cerro Colorado<br>Arequipa, Perú</p></div>
   <div><b><span class="es">Contacto</span><span class="en">Contact</span></b><p>export@lukay.example<br><span class="es">Importador: Peruvian Import Co. Inc.</span><span class="en">Importer: Peruvian Import Co. Inc.</span></p></div>
-  <div class="small"><span class="es">Página web comercial simulada para el trabajo de Logística Internacional (UCSM, Fase III). El correo y los datos de lotes son de ejemplo.</span><span class="en">Simulated commercial website for the International Logistics course project (UCSM, Phase III). The email and lot data are samples.</span></div>
+  <div><b><span class="es">Conoce LUKAY</span><span class="en">Discover LUKAY</span></b><p><a class="fl" href="#producto"><span class="es">Ficha del producto</span><span class="en">Product sheet</span></a><a class="fl" href="#exportacion"><span class="es">Ruta de exportación</span><span class="en">Export route</span></a><a class="fl" href="#cotizar"><span class="es">Cotización simulada</span><span class="en">Demo quote</span></a><a class="fl" href="#top"><span class="es">Volver al inicio ↑</span><span class="en">Back to top ↑</span></a></p></div>
+  <div class="small"><span class="es">Página web comercial simulada para el trabajo de Logística Internacional (UCSM, Fase III). El correo y los lotes son de ejemplo; precios, producción y certificaciones son propuestas pendientes de verificación.</span><span class="en">Simulated commercial website for the International Logistics course project (UCSM, Phase III). The email and lots are samples; prices, production and certifications are proposals pending verification.</span></div>
 </div></footer>
+
+<dialog class="lbox" id="lbox"><img id="lboxImg" alt=""><button class="btn p" type="button" id="lboxClose"><span class="es">Cerrar</span><span class="en">Close</span></button></dialog>
 
 <script>
 {
@@ -347,6 +432,7 @@ function nf(){const r=[[tx('Energía','Calories'),'294 kcal','118 kcal',1],[tx('
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const LOTS={
+ 'L-261119-01':{d:'2026-11-19',u:'1 200',v:'2027-11-19',m:'LCH-261118-02',p:'PL-2611-05',s:'EMB-2612',ref:1},
  'L-270115-01':{d:'2027-01-15',u:'1 200',v:'2028-01-15',m:'LCH-270114-03',p:'PL-2612-08',s:'EMB-2701'},
  'L-270118-02':{d:'2027-01-18',u:'1 200',v:'2028-01-18',m:'LCH-270117-01',p:'PL-2612-08',s:'EMB-2701'},
  'L-270205-01':{d:'2027-02-05',u:'1 200',v:'2028-02-05',m:'LCH-270204-02',p:'PL-2701-02',s:'EMB-2702'}};
@@ -355,7 +441,7 @@ const fdate=s=>new Date(s+'T12:00:00').toLocaleDateString(L==='es'?'es-PE':'en-U
 function renderLot(){
  const code=$('lotIn').value.trim().toUpperCase();const box=$('lot');const r=LOTS[code];
  if(!r){box.innerHTML=`<div class="top"><b>${esc(code||'—')}</b></div><div class="none">${/^L-\d{6}-\d{2}$/.test(code)?tx('No encontramos ese lote en la base de demostración. Prueba con uno de los ejemplos.','We could not find that lot in the demo database. Try one of the examples.'):tx('El código debe tener el formato L-AAMMDD-NN, por ejemplo L-270115-01.','The code must follow the format L-YYMMDD-NN, for example L-270115-01.')}</div>`;return;}
- const rows=[[tx('Producto','Product'),'LUKAY Clásico 250 g (LK-250)'],[tx('Fecha de producción','Production date'),fdate(r.d)+' · '+(L==='es'?r.u:r.u.replace(' ',','))+tx(' frascos',' jars')],[tx('Consumir antes de','Best before'),fdate(r.v)],
+ const rows=[[tx('Producto','Product'),'LUKAY Clásico 250 g (LK-250)'+(r.ref?tx(' · orden de fabricación del informe (300 kg)',' · production order from the report (300 kg)'):'')],[tx('Fecha de producción','Production date'),fdate(r.d)+' · '+(L==='es'?r.u:r.u.replace(' ',','))+tx(' frascos',' jars')],[tx('Consumir antes de','Best before'),fdate(r.v)],
   [tx('Lote de leche','Milk lot'),r.m],[tx('Lote de pulpa de lúcuma','Lúcuma pulp lot'),r.p],[tx('Embarque de exportación','Export shipment'),r.s+' · Callao → '+tx('Nueva York','New York')]];
  const steps=[[tx('Leche y pulpa recibidas y controladas','Milk and pulp received and checked'),'06:30'],[tx('Cocción lenta en marmita','Slow-cooked in kettle'),'07:15'],[tx('Llenado en caliente y cierre al vacío','Hot-filled and vacuum-sealed'),'11:20'],[tx('Inspección de cierre y etiquetado','Seal inspection and labeling'),'13:00'],[tx('Análisis aprobado, lote liberado','Lab analysis passed, lot released'),fdate(r.d)]];
  box.innerHTML=`<div class="top"><b>${code}</b><span class="ok">${tx('Liberado','Released')}</span></div><dl class="dl">${rows.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><ol class="steps">${steps.map(s=>`<li><span>${s[0]}</span><time>${s[1]}</time></li>`).join('')}</ol>`;
@@ -397,8 +483,10 @@ $('qf').addEventListener('submit',e=>{
  const h=document.createElement('b');h.textContent=tx('Solicitud preparada. Este sitio es una simulación: no se envió ningún dato.','Request prepared. This site is a simulation: no data was sent.');
  const pre=document.createElement('pre');pre.textContent=txt;
  const b=document.createElement('button');b.type='button';b.className='btn v';b.textContent=tx('Copiar solicitud','Copy request');
+ const dl=document.createElement('button');dl.type='button';dl.className='btn p';dl.style.marginLeft='8px';dl.textContent=tx('Descargar cotización (.txt)','Download quote (.txt)');
+ dl.addEventListener('click',()=>{try{const u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='cotizacion-lukay.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}catch(e){dl.textContent=tx('No se pudo descargar; usa Copiar','Download failed; use Copy');}});
  b.addEventListener('click',()=>{navigator.clipboard.writeText(txt).then(()=>{b.textContent=tx('Copiada','Copied');}).catch(()=>{b.textContent=tx('Selecciona y copia el texto','Select and copy the text');});});
- d.append(h,pre,b);
+ d.append(h,pre,b,dl);
 });
 
 function apply(){
@@ -408,9 +496,13 @@ function apply(){
  const ch=$('q-chan'),cur=ch.selectedIndex;
  ch.innerHTML=[tx('Supermercado hispano','Hispanic supermarket'),tx('Bodega peruana','Peruvian grocery'),tx('Tienda gourmet','Gourmet store'),tx('Distribuidor mayorista','Wholesale distributor')].map(o=>`<option>${o}</option>`).join('');
  ch.selectedIndex=Math.max(0,cur);
+ document.querySelectorAll('.n96').forEach(e=>e.textContent=n(96000));
  $('mapdays').textContent=tx('11,5 días','11.5 days');
  estimate();renderLot();
 }
+const lb=$('lbox');
+document.querySelectorAll('.zoom').forEach(im=>{const open=()=>{$('lboxImg').src=im.dataset.zoom;$('lboxImg').alt=im.alt;try{lb.showModal();}catch(e){lb.setAttribute('open','');}};im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+$('lboxClose').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
 $('lang').addEventListener('click',()=>{L=L==='es'?'en':'es';try{localStorage.setItem('lukay-lang',L)}catch(e){}apply();});
 try{const s=localStorage.getItem('lukay-lang');if(s==='en'||s==='es')L=s;}catch(e){}
 apply();
